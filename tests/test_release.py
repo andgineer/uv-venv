@@ -104,7 +104,7 @@ def test_a_released_commit_gets_no_second_version(repository):
 def test_a_failed_push_can_be_repeated(repository):
     hook = repository.remote / "hooks/pre-receive"
     hook.parent.mkdir(exist_ok=True)
-    hook.write_text("#!/bin/sh\nexit 1\n", encoding="utf-8", newline="\n")
+    hook.write_bytes(b"#!/bin/sh\nexit 1\n")
     hook.chmod(0o755)
     with pytest.raises(subprocess.CalledProcessError):
         release.release("bug")
