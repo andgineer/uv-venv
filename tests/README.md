@@ -14,7 +14,7 @@ invoke test
 ```
 tests/
 ├── test_tasks.py              # Unit tests for invoke tasks
-├── test_verup.py              # Unit tests for versioning script
+├── test_release.py            # Unit tests for the release script
 └── test_action_integration.py # Integration tests for the action
 ```
 
@@ -44,11 +44,10 @@ Tests for `tasks.py` invoke tasks:
 - UV installation task
 - Task registration
 
-### test_verup.py
-Tests for `scripts/verup.sh`:
-- Version parsing
-- Version bumping (release/feature/bug)
-- Git integration
+### test_release.py
+Tests for `scripts/release.py` in a real Git clone with its own remote:
+- Next version (release/feature/bug)
+- Only the pushed state of the main branch is released
 
 ### test_action_integration.py
 Tests for `action.yml`:

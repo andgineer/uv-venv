@@ -10,15 +10,15 @@ This is a GitHub Action that installs [uv](https://github.com/astral-sh/uv) and 
 
 - `action.yml`: Main GitHub Action configuration with composite steps for both Windows (PowerShell) and Unix (Bash) environments
 - `tasks.py`: Python invoke tasks for version management and uv installation
-- `scripts/verup.sh`: Bash script for semantic version bumping with git tagging
-- `version`: Version file updated by the versioning script
+- `scripts/release.py`: Tags the current commit as the next release
 
 ## Common Commands
 
 ### Version Management
-- `invoke ver-release`: Bump major version (e.g., 1.0.0 → 2)
-- `invoke ver-feature`: Bump minor version (e.g., 1.0.0 → 1.1)  
-- `invoke ver-bug`: Bump patch version (e.g., 1.0.0 → 1.0.1)
+- `invoke ver-release`: Release the next major version (e.g., v1.0.1 → v2)
+- `invoke ver-feature`: Release the next minor version (e.g., v1.0.1 → v1.1)
+- `invoke ver-bug`: Release the next patch version (e.g., v1 → v1.0.1)
+- `--dry-run` only previews the tag
 
 ### Development
 - `invoke uv`: Install or upgrade uv locally
@@ -30,7 +30,9 @@ The project uses a custom versioning scheme:
 - Feature versions: major.minor (e.g., "3.1")
 - Bug versions: major.minor.patch (e.g., "3.1.2")
 
-Version bumping requires a clean git state and automatically creates git tags with commit messages summarizing changes since the last tag.
+The Git tag is the version; no committed file holds it. `invoke ver-*` tags the current pushed commit and pushes only the tag, so a release has no commit or test run of its own. Workflows can use that tag as soon as it is pushed. No existing tag is moved: `v3` stays on its commit when `v3.0.1` is released.
+
+The publish workflow looks up the CI run of that exact commit on the default branch, waits for it if needed, and creates the GitHub release only if it passed. After a failed or cancelled run, rerun CI, then the failed publish job.
 
 ## Action Usage
 

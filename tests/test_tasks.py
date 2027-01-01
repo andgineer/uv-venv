@@ -16,32 +16,40 @@ class TestVerTaskFactory:
     @pytest.mark.unit
     @patch.object(Context, 'run')
     def test_ver_task_factory_release(self, mock_run):
-        """Test that release version task calls verup.sh with 'release'"""
+        """Test that release version task calls release.py with 'release'"""
         c = Context()
         task = tasks.ver_task_factory('release')
         task(c)
 
-        mock_run.assert_called_once_with('./scripts/verup.sh release')
+        mock_run.assert_called_once_with('python scripts/release.py release')
 
     @pytest.mark.unit
     @patch.object(Context, 'run')
     def test_ver_task_factory_feature(self, mock_run):
-        """Test that feature version task calls verup.sh with 'feature'"""
+        """Test that feature version task calls release.py with 'feature'"""
         c = Context()
         task = tasks.ver_task_factory('feature')
         task(c)
 
-        mock_run.assert_called_once_with('./scripts/verup.sh feature')
+        mock_run.assert_called_once_with('python scripts/release.py feature')
 
     @pytest.mark.unit
     @patch.object(Context, 'run')
     def test_ver_task_factory_bug(self, mock_run):
-        """Test that bug version task calls verup.sh with 'bug'"""
+        """Test that bug version task calls release.py with 'bug'"""
         c = Context()
         task = tasks.ver_task_factory('bug')
         task(c)
 
-        mock_run.assert_called_once_with('./scripts/verup.sh bug')
+        mock_run.assert_called_once_with('python scripts/release.py bug')
+
+    @pytest.mark.unit
+    @patch.object(Context, 'run')
+    def test_ver_task_previews(self, mock_run):
+        """Test that --dry-run reaches the script"""
+        tasks.ver_task_factory('bug')(Context(), dry_run=True)
+
+        mock_run.assert_called_once_with('python scripts/release.py bug --dry-run')
 
 
 class TestUvTask:

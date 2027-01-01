@@ -10,9 +10,10 @@ VENV_PYTHON = os.path.join(VENV_DIR, "bin", "python")
 
 def ver_task_factory(version_type: str):
     @task
-    def ver(c: Context):
-        """Bump the version."""
-        c.run(f"./scripts/verup.sh {version_type}")
+    def ver(c: Context, dry_run=False):
+        """Tag the current commit as the next version; --dry-run only previews it."""
+        suffix = " --dry-run" if dry_run else ""
+        c.run(f"python scripts/release.py {version_type}{suffix}")
 
     return ver
 
